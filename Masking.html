@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masking - Artisan Tutorials</title>
+
+  <link rel="icon" type="image/svg+xml" href="Asset Images/Homepage/Favicon.svg" />
+  <link rel="icon" type="image/png" href="Asset Images/Homepage/APT Logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="masking.css" />
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <a href="index.html"><img src="Asset Images/Homepage/APT Logo.png" alt="APT logo"></a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="inactive.html">Tutorials</a></li>
+        <li><a href="inactive.html">Quizzes</a></li>
+        <li><a href="inactive.html">About</a></li>
+        <li><a href="inactive.html">Resources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="tutorial info-page">
+      <div class="info-header">
+        <h1>Masking</h1>
+      </div>
+
+      <div class="info-content">
+        <img src="Asset Images/Homepage/Masking.svg" class="info-icon" alt="Masking Icon">
+        
+        <p><b>Masking</b> is a non-destructive tool that can hide or reveal specific parts of a layer without permanently deleting any pixels. It is used for safely erasing images, blending, and refining selections.</p>
+
+        <h2>Concepts</h2>
+        <table class="info-table">
+          <tr>
+            <td><span class="step-number">1</span></td>
+            <td><b>Layer Mask</b></td>
+            <td>A grayscale channel attached to a layer. Painting with black hides the layer, painting with white reveals it, and painting with gray makes it somewhat transparent.</td>
+          </tr>
+          <tr>
+            <td><span class="step-number">2</span></td>
+            <td><b>Clipping Mask</b></td>
+            <td>Uses the pixels of a lower layer to limit the visibility of the layer above it.</td>
+          </tr>
+        </table>
+
+        <h2>Types</h2>
+        <table class="info-table">
+          <tr>
+            <td><span class="step-number">1</span></td>
+            <td><b>Layer Mask</b></td>
+            <td>Black and white to hide or show parts of a single layer.</td>
+          </tr>
+          <tr>
+            <td><span class="step-number">2</span></td>
+            <td><b>Vector Mask</b></td>
+            <td>Sharp paths like the Pen tool to establish hard edges.</td>
+          </tr>
+          <tr>
+            <td><span class="step-number">3</span></td>
+            <td><b>Clipping Mask</b></td>
+            <td>Causes an upper layer to only appear within the shape of the layer below it.</td>
+          </tr>
+          <tr>
+            <td><span class="step-number">4</span></td>
+            <td><b>Quick Mask</b></td>
+            <td>A temporary, on-screen mode used to quickly paint or refine a selection.</td>
+          </tr>
+        </table>
+
+        <h2>Uses</h2>
+        <table class="info-table">
+          <tr>
+            <td><span class="step-number">1</span></td>
+            <td><b>Blending</b></td>
+            <td>Blend two or more images (e.g., <a href="double exposure.html">double exposure</a>).</td>
+          </tr>
+          <tr>
+            <td><span class="step-number">2</span></td>
+            <td><b>Color Correction</b></td>
+            <td>An adjustment layer only affects a specific subject or background.</td>
+          </tr>
+          <tr>
+            <td><span class="step-number">3</span></td>
+            <td><b>Emphasis</b></td>
+            <td>A vignette or blur mask to make the center of the image stand out.</td>
+          </tr>
+        </table>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Artisan Tutorials. All rights reserved.</p>
+  </footer>
+
+  <button id="back-to-top">↑ Top</button>
+  <script src="script.js"></script>
+</body>
+
+</html>

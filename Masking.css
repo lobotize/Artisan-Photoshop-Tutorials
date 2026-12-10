@@ -1,0 +1,99 @@
+.info-page {
+  max-width: 1050px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 30px 20px;
+  box-sizing: border-box;
+}
+
+.info-header {
+  padding-bottom: 15px;
+}
+
+.info-header h1 {
+  font-family: "Poppins", "Inter", sans-serif;
+  font-size: 28px;
+  margin: 0 0 10px 0;
+  color: #ffffff;
+}
+
+.info-subtitle {
+  font-size: 15px;
+  color: #b8c4d9;
+  margin: 0;
+}
+
+.info-content {
+  font-family: "Inter", sans-serif;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+.info-content p {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.info-content h2 {
+  font-family: "Poppins", "Inter", sans-serif;
+  font-size: 20px;
+  color: #ffffff;
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+.info-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  margin-bottom: 30px;
+}
+
+.info-table td {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-top: 1px solid #222;
+  border-bottom: 1px solid #222;
+  padding: 16px;
+  color: #ffffff;
+  vertical-align: middle;
+}
+
+.info-table td:nth-child(1) {
+  border-left: 1px solid #222;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+  text-align: center;
+  width: 60px;
+}
+
+.info-table td:nth-child(2) {
+  width: 180px; 
+  padding-right: 20px;
+}
+
+.info-table td:last-child {
+  border-right: 1px solid #222;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #0d3591;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.info-icon {
+  float: right;
+  width: 120px;
+  margin-left: 20px;
+  margin-bottom: 10px;
+}
