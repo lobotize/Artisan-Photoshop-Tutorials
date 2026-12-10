@@ -1,109 +1,106 @@
-document.addEventListener("DOMContentLoaded", function() {
-  
-  var stepCheckboxes = document.querySelectorAll(".step-checkbox");
-  var chapterCheckboxes = document.querySelectorAll(".chapter-checkbox");
+document.addEventListener("DOMContentLoaded", function () {
+  var stepBoxes = document.querySelectorAll(".step-checkbox");
   var chapters = document.querySelectorAll(".chapter");
-  
-  var stepsCounterText = document.getElementById("steps-counter");
-  var chaptersCounterText = document.getElementById("chapters-counter");
-
   var hasCheered = false;
 
   function updateTutorial() {
-    var totalSteps = stepCheckboxes.length;
     var stepsDone = 0;
     var chaptersDone = 0;
 
-    for (var i = 0; i < stepCheckboxes.length; i++) {
-      var box = stepCheckboxes[i];
+    stepBoxes.forEach(function (box) {
       var stepRow = box.closest(".step");
-      
-      if (box.checked) {
-        stepsDone++;
-        stepRow.classList.add("done");
-      } else {
-        stepRow.classList.remove("done");
-      }
-    }
+      stepRow.classList.toggle("done", box.checked);
+      if (box.checked) stepsDone++;
+    });
 
-    for (var j = 0; j < chapters.length; j++) {
-      var chap = chapters[j];
-      var chapBoxes = chap.querySelectorAll(".step-checkbox");
-      var chapMainBox = chap.querySelector(".chapter-checkbox");
-      var statusSpan = chap.querySelector(".status-text");
+    chapters.forEach(function (chap) {
+      var boxes = chap.querySelectorAll(".step-checkbox");
+      var allChecked = boxes.length > 0;
 
-      var allChecked = true;
-      for (var k = 0; k < chapBoxes.length; k++) {
-        if (!chapBoxes[k].checked) {
-          allChecked = false;
-        }
-      }
+      boxes.forEach(function (b) {
+        if (!b.checked) allChecked = false;
+      });
 
-      if (allChecked) {
-        chapMainBox.checked = true;
-        statusSpan.innerText = "Complete";
-        chaptersDone++;
-      } else {
-        chapMainBox.checked = false;
-        statusSpan.innerText = "Incomplete";
-      }
-    }
+      chap.querySelector(".status-text").innerText = allChecked ? "Complete" : "Incomplete";
+      chap.classList.toggle("completed", allChecked);
+      if (allChecked) chaptersDone++;
+    });
 
-    stepsCounterText.innerText = stepsDone + "/" + totalSteps;
-    chaptersCounterText.innerText = chaptersDone + "/" + chapters.length;
+    document.getElementById("steps-counter").innerText = stepsDone + "/" + stepBoxes.length;
+    document.getElementById("chapters-counter").innerText = chaptersDone + "/" + chapters.length;
 
-    if (stepsDone === totalSteps && !hasCheered) {
-      var cheer = new Audio("Asset Images/Double Exposure/tutorial_complete.mp3");
-      cheer.play().catch(function(e) { console.log("Audio play blocked or missing"); });
+    if (stepsDone === stepBoxes.length && !hasCheered && stepBoxes.length > 0) {
+      new Audio("Asset Images/Double Exposure/tutorial_complete.mp3").play().catch(function () {});
       hasCheered = true;
-    }
-
-    if (stepsDone < totalSteps) {
+    } else if (stepsDone < stepBoxes.length) {
       hasCheered = false;
     }
   }
 
-  for (var i = 0; i < stepCheckboxes.length; i++) {
-    stepCheckboxes[i].addEventListener("change", updateTutorial);
-  }
+  stepBoxes.forEach(function (box) {
+    box.addEventListener("change", updateTutorial);
+    
+    var stepRow = box.closest(".step");
+    stepRow.addEventListener("click", function (e) {
+      if (e.target !== box) {
+        box.checked = !box.checked;
+        updateTutorial();
+      }
+    });
+  });
 
-  for (var j = 0; j < chapters.length; j++) {
-    (function(chapterElement) {
-      var mainBox = chapterElement.querySelector(".chapter-checkbox");
-      var smallBoxes = chapterElement.querySelectorAll(".step-checkbox");
+  chapters.forEach(function (chap) {
+    chap.querySelector(".collapse-btn").addEventListener("click", function () {
+      chap.classList.toggle("collapsed");
+    });
 
-      mainBox.addEventListener("change", function() {
-        for (var x = 0; x < smallBoxes.length; x++) {
-          smallBoxes[x].checked = mainBox.checked;
-        }
+    var imagesBox = chap.querySelector(".chapter-images-checkbox");
+    if (imagesBox) {
+      imagesBox.addEventListener("change", function () {
+        chap.classList.toggle("images-hidden", this.checked);
+      });
+    }
+
+    var redoBtn = chap.querySelector(".redo-btn");
+    if (redoBtn) {
+      redoBtn.addEventListener("click", function () {
+        chap.querySelectorAll(".step-checkbox").forEach(function (b) {
+          b.checked = false;
+        });
         updateTutorial();
       });
-    })(chapters[j]);
-  }
+    }
 
-  for (var c = 0; c < chapters.length; c++) {
-    var collapseBtn = chapters[c].querySelector(".collapse-btn");
-    collapseBtn.addEventListener("click", function() {
-      var parentChap = this.closest(".chapter");
-      parentChap.classList.toggle("collapsed");
-    });
-  }
-
-  var modal = document.getElementById("my-modal");
-  var modalImg = document.getElementById("modal-img");
-  var images = document.querySelectorAll(".images-row img");
-
-  for (var m = 0; m < images.length; m++) {
-    images[m].addEventListener("click", function() {
-      modal.style.display = "block";
-      modalImg.src = this.src;
-    });
-  }
-
-  window.addEventListener("click", function(e) {
-    if (e.target === modal) {
-      modal.style.display = "none";
+    var statusBtn = chap.querySelector(".status-text");
+    if (statusBtn) {
+      statusBtn.addEventListener("click", function () {
+        chap.querySelectorAll(".step-checkbox").forEach(function (b) {
+          b.checked = true;
+        });
+        updateTutorial();
+      });
     }
   });
 
+  var modal = document.getElementById("my-modal");
+  var modalImg = document.getElementById("modal-img");
+
+  document.querySelectorAll(".image-card img").forEach(function (img) {
+    img.addEventListener("click", function () {
+      modal.style.display = "block";
+      modalImg.src = this.src;
+      this.closest(".image-card").classList.add("undimmed");
+    });
+  });
+
+  window.addEventListener("click", function (e) {
+    if (e.target === modal) {
+      modal.style.display = "none";
+      document.querySelectorAll(".image-card.undimmed").forEach(function (c) {
+        c.classList.remove("undimmed");
+      });
+    }
+  });
+
+  updateTutorial();
 });
