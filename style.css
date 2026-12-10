@@ -19,6 +19,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  cursor: url('Asset Images/Cursors/cursor-solid.png') 4 28, auto;
 }
 
 main {
@@ -305,6 +306,18 @@ footer p {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+}
+
+* {
+  cursor: inherit;
+}
+
+a, button, .step, .card, .card-img-wrap, .collapse-btn, .redo-btn, .complete-chapter-btn, label {
+  cursor: url('Asset Images/Cursors/cursor-outline.png') 4 28, pointer;
+}
+
+p, h1, h2, h3, span, input[type="text"] {
+  cursor: url('Asset Images/Cursors/cursor-outline.png') 4 28, text;
 }
 
 @media (min-width: 600px) {
