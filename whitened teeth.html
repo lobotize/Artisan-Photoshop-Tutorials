@@ -43,70 +43,113 @@
         <p>Chapters Complete: <span id="chapters-counter">0/1</span></p>
       </div>
 
-      <!-- Chapter 1: Whitening Process -->
       <div class="chapter" id="chapter-1">
         <div class="chapter-header">
           <h2>Chapter 1: Hue/Saturation and Masking</h2>
           <div class="chapter-controls">
             <label>
-              <input type="checkbox" class="chapter-checkbox" /> Complete Chapter
+              <input type="checkbox" class="chapter-images-checkbox" /> Hide Images
             </label>
-            <span class="status-text">Incomplete</span>
-            <button class="collapse-btn">&#9658;</button>
+            <button type="button" class="redo-btn">Refresh</button>
+            <button type="button" class="status-text">Incomplete</button>
+            <button type="button" class="collapse-btn">&#9658;</button>
           </div>
         </div>
-        
+
         <div class="chapter-body">
           <div class="steps">
-            <div class="step">
-              <input type="checkbox" class="step-checkbox" />
-              <span class="step-number">1</span>
-              <p>Open your image in Photoshop.</p>
+            <div class="step-block">
+              <div class="step">
+                <input type="checkbox" class="step-checkbox" />
+                <span class="step-number">1</span>
+                <p>Open your image in Photoshop.</p>
+              </div>
+              <div class="step-images">
+                <div class="image-card">
+                  <img src="Asset Images/Whitened Teeth/Yellow Teeth.png" alt="Smile with yellow teeth">
+                  <div class="image-footer"><span class="image-caption">Step 1</span></div>
+                </div>
+              </div>
             </div>
-            <div class="step">
-              <input type="checkbox" class="step-checkbox" />
-              <span class="step-number">2</span>
-              <p>Create a new <b>Hue/Saturation</b> adjustment layer.</p>
-            </div>
-            <div class="step">
-              <input type="checkbox" class="step-checkbox" />
-              <span class="step-number">3</span>
-              <p>In the Properties panel, select <b>"Yellows"</b> from the dropdown menu.</p>
-            </div>
-            <div class="step">
-              <input type="checkbox" class="step-checkbox" />
-              <span class="step-number">4</span>
-              <p>Reduce the Saturation to <b>-49</b> to remove yellow tones from the teeth.</p>
-            </div>
-            <div class="step">
-              <input type="checkbox" class="step-checkbox" />
-              <span class="step-number">5</span>
-              <p>Adjust the Lightness slider to <b>+66</b> to brighten the teeth.</p>
-            </div>
-            <div class="step">
-              <input type="checkbox" class="step-checkbox" />
-              <span class="step-number">6</span>
-              <p>Invert the layer mask on Hue/Saturation using <b>CTRL + I</b> on Windows or <b>CMD + I</b> on macOS.</p>
-            </div>
-            <div class="step">
-              <input type="checkbox" class="step-checkbox" />
-              <span class="step-number">7</span>
-              <p>Equip the <b>Brush Tool</b> with white foreground color with <b>100% opacity</b> and <b>0% hardness</b>.</p>
-            </div>
-            <div class="step">
-              <input type="checkbox" class="step-checkbox" />
-              <span class="step-number">8</span>
-              <p>Gently brush over the teeth to reveal the whitening effect.</p>
-            </div>
-          </div>
 
-          <div class="images-row">
-            <img src="Asset Images/Whitened Teeth/Yellow Teeth.png" alt="Smile with yellow teeth">
-            <img src="Asset Images/Whitened Teeth/Adjustment Layer HS.png" alt="Photoshop adjustment layer menu with Hue/Saturation">
-            <img src="Asset Images/Whitened Teeth/Hue-Saturation.png" alt="Hue/Saturation properties panel with Yellows selected">
-            <img src="Asset Images/Whitened Teeth/Layer Mask.png" alt="Inverted black layer mask on the Hue/Saturation layer">
-            <img src="Asset Images/Whitened Teeth/Yellow Teeth Brush.png" alt="Smile with the teeth half whitened by brushing">
-            <img src="Asset Images/Whitened Teeth/White Teeth.png" alt="Smile with whitened teeth">
+            <div class="step-block">
+              <div class="step">
+                <input type="checkbox" class="step-checkbox" />
+                <span class="step-number">2</span>
+                <p>Create a new <b>Hue/Saturation</b> adjustment layer.</p>
+              </div>
+              <div class="step-images">
+                <div class="image-card">
+                  <img src="Asset Images/Whitened Teeth/Adjustment Layer HS.png" alt="Photoshop adjustment layer menu with Hue/Saturation">
+                  <div class="image-footer"><span class="image-caption">Step 2</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-group">
+                <div class="step">
+                  <input type="checkbox" class="step-checkbox" />
+                  <span class="step-number">3</span>
+                  <p>In the Properties panel, select <b>"Yellows"</b> from the dropdown menu.</p>
+                </div>
+                <div class="step">
+                  <input type="checkbox" class="step-checkbox" />
+                  <span class="step-number">4</span>
+                  <p>Reduce the Saturation to <b>-49</b> to remove yellow tones from the teeth.</p>
+                </div>
+                <div class="step">
+                  <input type="checkbox" class="step-checkbox" />
+                  <span class="step-number">5</span>
+                  <p>Adjust the Lightness slider to <b>+66</b> to brighten the teeth.</p>
+                </div>
+              </div>
+              <div class="step-images">
+                <div class="image-card">
+                  <img src="Asset Images/Whitened Teeth/Hue-Saturation.png" alt="Hue/Saturation properties panel with Yellows selected">
+                  <div class="image-footer"><span class="image-caption">Steps 3 – 5</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step">
+                <input type="checkbox" class="step-checkbox" />
+                <span class="step-number">6</span>
+                <p>Invert the layer mask on Hue/Saturation using <b>CTRL + I</b> on Windows or <b>CMD + I</b> on macOS.</p>
+              </div>
+              <div class="step-images">
+                <div class="image-card">
+                  <img src="Asset Images/Whitened Teeth/Layer Mask.png" alt="Inverted black layer mask on the Hue/Saturation layer">
+                  <div class="image-footer"><span class="image-caption">Step 6</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-group">
+                <div class="step">
+                  <input type="checkbox" class="step-checkbox" />
+                  <span class="step-number">7</span>
+                  <p>Equip the <b>Brush Tool</b> with white foreground color with <b>100% opacity</b> and <b>0% hardness</b>.</p>
+                </div>
+                <div class="step">
+                  <input type="checkbox" class="step-checkbox" />
+                  <span class="step-number">8</span>
+                  <p>Gently brush over the teeth to reveal the whitening effect.</p>
+                </div>
+              </div>
+              <div class="step-images">
+                <div class="image-card">
+                  <img src="Asset Images/Whitened Teeth/Yellow Teeth Brush.png" alt="Smile with the teeth half whitened by brushing">
+                  <div class="image-footer"><span class="image-caption">Steps 7 – 8</span></div>
+                </div>
+                <div class="image-card">
+                  <img src="Asset Images/Whitened Teeth/White Teeth.png" alt="Smile with whitened teeth">
+                  <div class="image-footer"><span class="image-caption">Final Result</span></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
