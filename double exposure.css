@@ -1,56 +1,117 @@
 .tutorial {
+  max-width: 1050px;
+  width: 100%;
+  margin: 0 auto;
   padding: 30px 20px;
+  box-sizing: border-box;
 }
 
 .tutorial h1 {
   font-size: 28px;
   margin: 0 0 10px;
+  color: #ffffff;
 }
 
 .tutorial > p {
-  color: #d0d0d0;
+  color: #ffffff;
   margin: 0 0 20px 0;
 }
 
 .counter-box {
-  background-color: #0d3591;
-  padding: 10px 15px;
-  border-radius: 6px;
-  margin-bottom: 25px;
-  display: inline-block;
-  color: white;
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  background-color: rgba(10, 18, 34, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin-bottom: 22px;
+  color: #ffffff;
 }
 
 .counter-box p {
-  margin: 5px 0;
+  margin: 0;
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.counter-box span {
+  color: #ffffff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .chapter {
+  width: 100%;
   background-color: rgba(255, 255, 255, 0.03);
   border: 1px solid #222;
   border-radius: 8px;
   margin-bottom: 20px;
   padding: 15px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .chapter-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
 }
 
 .chapter-header h2 {
   font-size: 20px;
   margin: 0;
-  color: white;
+  color: #ffffff;
 }
 
 .chapter-controls {
   display: flex;
   align-items: center;
-  gap: 15px;
-  color: #d0d0d0;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: #ffffff;
   font-size: 14px;
+}
+
+.chapter-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.redo-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #ff3b30;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: normal;
+  transition: color 0.2s ease;
+}
+
+.redo-btn:hover {
+  color: white;
+}
+
+.status-text {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ff3b30;
+  transition: color 0.2s ease;
+}
+
+.status-text:hover {
+  opacity: 0.8;
+}
+
+.chapter.completed .status-text {
+  color: #28cd41;
 }
 
 .chapter-body {
@@ -68,68 +129,159 @@
 .collapse-btn {
   background: none;
   border: none;
-  color: white;
-  cursor: pointer;
+  color: #ffffff;
   font-size: 14px;
   transform: rotate(90deg);
   transition: transform 0.2s ease;
 }
 
-.steps {
+.tutorial .steps {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.tutorial .step-block {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  margin-left: -15px;
+  margin-right: -15px;
+  padding: 0 15px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.step {
+.tutorial .step-block:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.tutorial .step-group {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
   gap: 10px;
+  width: 100%;
 }
 
-.step-number {
+.tutorial .step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 14px;
+  margin-left: -14px;
+  border-radius: 999px;
+  user-select: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  border: 1px solid transparent;
+  box-sizing: border-box;
+}
+
+.tutorial .step:hover {
+  background-color: rgba(13, 53, 145, 0.28);
+  border-color: rgba(49, 168, 255, 0.35);
+}
+
+.tutorial .step.done {
+  background-color: rgba(13, 53, 145, 0.16);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.tutorial .step-checkbox {
+  display: none !important;
+}
+
+.tutorial .step-number {
   width: 24px;
   height: 24px;
   border-radius: 50%;
   background-color: #0d3591;
-  color: white;
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 12px;
   font-weight: bold;
   flex-shrink: 0;
+  transition: background-color 0.2s ease;
 }
 
-.step p {
+.tutorial .step:hover .step-number {
+  background-color: #31a8ff;
+  color: #02060a;
+}
+
+.tutorial .step.done .step-number {
+  background-color: rgba(13, 53, 145, 0.45);
+  color: #b8c4d9;
+}
+
+.tutorial .step p {
   margin: 0;
-  color: #fff;
+  color: #ffffff;
+  flex: 1;
 }
 
-.step.done p {
+.tutorial .step.done p {
   text-decoration: line-through;
   color: #888;
 }
 
-.images-row {
+.tutorial .step-images {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
-  padding-top: 15px;
-  border-top: 1px solid #333;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding-left: 34px;
+  box-sizing: border-box;
 }
 
-.images-row img {
-  width: 400px;
-  height: 260px;
+.chapter.images-hidden .step-images {
+  display: none;
+}
+
+.tutorial .image-card {
+  display: flex;
+  flex-direction: column;
+  width: 230px;
+  gap: 5px;
+}
+
+.tutorial .image-card img {
+  width: 230px;
+  height: 145px;
   object-fit: cover;
   border-radius: 6px;
-  cursor: pointer;
+  transition: opacity 0.2s ease, filter 0.2s ease;
 }
 
-.images-row img:hover {
+.tutorial .image-card img:hover {
   opacity: 0.8;
+}
+
+.chapter.completed .image-card img {
+  opacity: 0.35;
+  filter: grayscale(40%);
+}
+
+.chapter.completed .image-card:hover img,
+.image-card.undimmed img {
+  opacity: 1;
+  filter: none;
+}
+
+.tutorial .image-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: 13px;
+}
+
+.tutorial .image-caption {
+  color: #ffffff;
+  font-weight: 600;
 }
 
 .modal {
@@ -141,6 +293,7 @@
   height: 100%;
   background-color: rgba(0, 0, 0, 0.8);
   text-align: center;
+  z-index: 1000;
 }
 
 .modal img {
@@ -153,22 +306,11 @@
   border-radius: 5px;
 }
 
-#close-modal {
-  position: absolute;
-  top: 20px;
-  right: 35px;
-  color: white;
-  font-size: 40px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
 #back-to-top {
   position: fixed;
   bottom: 25px;
   left: 25px;
   z-index: 999;
-
   background-color: #0d3591;
   color: #ffffff;
   border: none;
@@ -177,9 +319,7 @@
   font-family: "Poppins", "Inter", sans-serif;
   font-weight: bold;
   font-size: 14px;
-  cursor: pointer;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);
@@ -196,4 +336,20 @@
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+}
+
+* {
+  cursor: inherit;
+}
+
+body {
+  cursor: url('Asset Images/Cursors/cursor-solid.png') 4 28, auto;
+}
+
+a, button, .step, .card, .card-img-wrap, .collapse-btn, .redo-btn, .complete-chapter-btn, .status-text, label, .chapter-header, .step-images, .image-card {
+  cursor: url('Asset Images/Cursors/cursor-outline.png') 4 28, pointer;
+}
+
+p, h1, h2, h3, span, input[type="text"] {
+  cursor: url('Asset Images/Cursors/cursor-outline.png') 4 28, text;
 }
